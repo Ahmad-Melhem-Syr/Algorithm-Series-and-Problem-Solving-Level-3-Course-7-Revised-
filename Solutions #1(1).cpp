@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+short RandomNumber(short From, short To)
+{
+	short Rand = rand() % (To - From + 1) + From;
+	return Rand;
+}
+void FillArrayMatrix(short Array[3][3], short Rows = 3 , short Cols = 3)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+
+		for (short j = 0; j < Cols; j++)
+		{
+			Array[i][j] = RandomNumber(1, 100);
+		}
+	}
+}
+void PrintArrayMatrix(short Array[3][3], short Rows = 3 , short Cols = 3)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << Array[i][j] << "   ";
+		}
+		cout << endl << endl;
+	}
+	cout << endl;
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	short Array[3][3];
+
+	FillArrayMatrix(Array);
+
+	cout << "\nThe Following is a 3 * 3 Random Matrix : " << endl << endl;
+	PrintArrayMatrix(Array);
+
+	system("pause > 0");
+}
